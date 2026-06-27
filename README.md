@@ -153,6 +153,8 @@ Tools across Google Docs, Sheets, and Drive:
 | `deleteConditionalFormatting` | Delete conditional formatting rules by index                          |
 | `groupRows`                   | Group rows for collapsible sections                                   |
 | `ungroupAllRows`              | Remove all row groupings                                              |
+| `createSheetsComment`         | Create a spreadsheet comment, optionally with a direct cell link      |
+| `createSheetsCellNote`        | Create a native cell note attached to a cell or range                 |
 | `insertChart`                 | Create a chart from data                                              |
 | `deleteChart`                 | Remove a chart                                                        |
 
@@ -330,6 +332,7 @@ Visit the server root URL (`/`) for setup instructions and a ready-to-copy clien
 | `JWT_SIGNING_KEY`      | Fixed signing key so tokens survive restarts (auto-generated if not set)                                            |
 | `REFRESH_TOKEN_TTL`    | Refresh token lifetime in seconds (default: `2592000` / 30 days)                                                    |
 | `GCLOUD_PROJECT`       | GCP project ID for Firestore (required when `TOKEN_STORE=firestore`)                                                |
+| `MCP_STATELESS`        | Set to `true` for serverless deployments (Cloud Run, etc.) — disables session tracking to survive scale-to-zero     |
 
 ### Setup
 
@@ -353,6 +356,7 @@ gcloud run deploy google-docs-mcp \
 
 - By default, OAuth sessions are stored in memory and lost on restart
 - For production, set `TOKEN_STORE=firestore` and `JWT_SIGNING_KEY` for persistent auth across deploys and cold starts
+- On serverless platforms (Cloud Run, etc.), set `MCP_STATELESS=true` — MCP sessions are held in memory, so scale-to-zero wipes them. Stateless mode disables session tracking entirely; each request authenticates independently via the JWT/Firestore token flow
 - `ALLOWED_DOMAINS` restricts access to specific Google Workspace domains
 - Access tokens refresh automatically; inactive sessions expire after 30 days
 - Users can revoke access at any time via [Google Account permissions](https://myaccount.google.com/permissions)
@@ -464,9 +468,10 @@ Without `GOOGLE_MCP_PROFILE`, behavior is unchanged.
 ## Known Limitations
 
 - **Comment anchoring:** Programmatically created comments appear in the comment list but aren't visibly anchored to text in the Google Docs UI. This is a Google Drive API limitation.
+- **Sheets comment anchoring:** API-created spreadsheet comments can store anchor metadata, but Google Workspace editors treat Drive API anchors as unanchored comments. Use `createSheetsComment` with `includeCellLink=true` for a clickable link to the target cell, or `createSheetsCellNote` when the review text must be attached to the cell itself.
 - **Comment resolution:** Resolved status may not persist in the Google Docs UI.
 - **Converted documents:** Docs converted from Word may not support all API operations.
-- **Markdown tables/images:** Not yet supported in the markdown-to-Docs conversion.
+- **Markdown images:** Not yet supported in the markdown-to-Docs conversion.
 - **Deeply nested lists:** Lists with 3+ nesting levels may have formatting quirks.
 - **Gmail hard delete:** `trashMessage` moves messages to Trash (reversible). Permanent deletion requires the broader `https://mail.google.com/` scope and is not exposed in v0.1.
 - **Gmail attachments:** `getMessage` returns attachment metadata but does not download attachment bytes yet.

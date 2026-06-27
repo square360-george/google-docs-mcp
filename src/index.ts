@@ -26,6 +26,8 @@ import { wrapServerForRemote } from './remoteWrapper.js';
 import { registerLandingPage } from './landingPage.js';
 import { registerDownloadRoute } from './downloadProxy.js';
 import { FirestoreTokenStorage } from './firestoreTokenStorage.js';
+import { parseStatelessFlag } from './config.js';
+import { enableUpstreamOfflineAccess } from './upstreamAuth.js';
 import { logger } from './logger.js';
 
 // --- Auth subcommand ---
@@ -114,6 +116,7 @@ const GOOGLE_API_SCOPES = [
   'https://www.googleapis.com/auth/drive',
   'https://www.googleapis.com/auth/script.external_request',
   'https://www.googleapis.com/auth/gmail.modify',
+  'https://www.googleapis.com/auth/gmail.settings.basic',
   'https://www.googleapis.com/auth/calendar.events',
 ];
 
@@ -156,6 +159,8 @@ if (oauthProxy) {
     }
     return origIssue(clientId, upstreamTokens);
   };
+
+  enableUpstreamOfflineAccess(oauthProxy);
 }
 
 const server = new FastMCP({
@@ -218,6 +223,7 @@ try {
       httpStream: {
         port,
         host: '0.0.0.0',
+        stateless: parseStatelessFlag(),
       },
     });
 
