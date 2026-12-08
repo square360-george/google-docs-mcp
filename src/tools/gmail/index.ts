@@ -13,6 +13,10 @@ import { register as updateDraft } from './updateDraft.js';
 import { register as sendDraft } from './sendDraft.js';
 import { register as deleteDraft } from './deleteDraft.js';
 import { register as triageInbox } from './triageInbox.js';
+import { register as createLabel } from './createLabel.js';
+import { register as batchModifyLabels } from './batchModifyLabels.js';
+import { register as batchTrash } from './batchTrash.js';
+import { register as createFilter } from './createFilter.js';
 
 export function registerGmailTools(server: FastMCP) {
   listMessages(server);
@@ -29,4 +33,8 @@ export function registerGmailTools(server: FastMCP) {
   sendDraft(server);
   deleteDraft(server);
   triageInbox(server);
+  createLabel(server);
+  batchModifyLabels(server);
+  batchTrash(server);
+  createFilter(server);
 }
