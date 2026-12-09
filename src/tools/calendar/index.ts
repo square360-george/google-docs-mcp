@@ -4,6 +4,7 @@ import { register as createEvent } from './createEvent.js';
 import { register as updateEvent } from './updateEvent.js';
 import { register as deleteEvent } from './deleteEvent.js';
 import { register as quickAddEvent } from './quickAddEvent.js';
+import { register as respondToEvent } from './respondToEvent.js';
 
 export function registerCalendarTools(server: FastMCP) {
   listEvents(server);
@@ -11,4 +12,5 @@ export function registerCalendarTools(server: FastMCP) {
   updateEvent(server);
   deleteEvent(server);
   quickAddEvent(server);
+  respondToEvent(server);
 }

@@ -10,7 +10,7 @@ FastMCP server with 130 tools for Google Docs, Sheets, Drive, Gmail, Calendar, a
 | Drive       | 19    | `createDocument`, `searchDriveFiles`, `moveFile`, `createMarkdownFile`, `readMarkdownFile`, `updateMarkdownFile`, ...                      |
 | Sheets      | 44    | `readSpreadsheet`, `writeSpreadsheet`, `createTable`, `protectRange`, `addConditionalFormatting`, `insertChart`, ...                       |
 | Gmail       | 14    | `listMessages`, `getMessage`, `sendEmail`, `trashMessage`, `modifyMessageLabels`, `listLabels`, `createDraft`, `listDrafts`, `triageInbox` |
-| Calendar    | 5     | `listEvents`, `createEvent`, `updateEvent`, `deleteEvent`, `quickAddEvent`                                                                 |
+| Calendar    | 6     | `listEvents`, `createEvent`, `updateEvent`, `deleteEvent`, `quickAddEvent`, `respondToEvent`                                               |
 | Apps Script | 3     | `createAppsScriptProject`, `getAppsScriptContent`, `updateAppsScriptContent`                                                               |
 | Utils       | 3     | `appendMarkdown`, `replaceDocumentWithMarkdown`, `replaceRangeWithMarkdown`                                                                |
 
