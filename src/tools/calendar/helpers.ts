@@ -20,3 +20,39 @@ export const eventDateTimeSchema = z
   .refine((v) => v.dateTime || v.date, {
     message: 'Provide either dateTime (timed event) or date (all-day event).',
   });
+
+export type RsvpResponse = 'accepted' | 'declined' | 'tentative';
+
+export interface RsvpAttendee {
+  email?: string | null;
+  self?: boolean | null;
+  responseStatus?: string | null;
+  comment?: string | null;
+}
+
+/**
+ * Returns a copy of the attendee list with the caller's own entry (self: true)
+ * set to the given response. Every other attendee is passed through untouched,
+ * because events.patch replaces the whole attendees array. Throws when the
+ * caller is not on the list: Google only accepts a reply from an invitee.
+ */
+export function applyOwnResponse<T extends RsvpAttendee>(
+  attendees: T[] | null | undefined,
+  response: RsvpResponse,
+  comment?: string
+): { attendees: T[]; selfEmail: string | undefined } {
+  const list = attendees ?? [];
+  const index = list.findIndex((a) => a.self === true);
+  if (index === -1) {
+    throw new Error(
+      'You are not on the guest list for this event, so there is no invitation to answer.'
+    );
+  }
+  const updated = list.map((a, i) => {
+    if (i !== index) return { ...a };
+    const own: T = { ...a, responseStatus: response };
+    if (comment !== undefined) own.comment = comment;
+    return own;
+  });
+  return { attendees: updated, selfEmail: list[index].email ?? undefined };
+}

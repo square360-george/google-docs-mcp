@@ -228,13 +228,14 @@ for review instead of direct edits (requires Node 22+; `googleapis@184`).
 
 ### Google Calendar
 
-| Tool            | Description                                                                                        |
-| --------------- | -------------------------------------------------------------------------------------------------- |
-| `listEvents`    | List or search events with `q`, `timeMin`, `timeMax`, `maxResults` (defaults to primary calendar)  |
-| `createEvent`   | Create an event with title, start/end, description, location, attendees, optional Google Meet link |
-| `updateEvent`   | PATCH-style update — only the fields you pass change. Use to reschedule, retitle, change attendees |
-| `deleteEvent`   | Permanently delete an event. Optional `sendUpdates` emails cancellations to attendees              |
-| `quickAddEvent` | Natural-language event creation: `"Lunch with Sarah tomorrow 12pm"` — Google parses the rest       |
+| Tool             | Description                                                                                                |
+| ---------------- | ---------------------------------------------------------------------------------------------------------- |
+| `listEvents`     | List or search events with `q`, `timeMin`, `timeMax`, `maxResults` (defaults to primary calendar)          |
+| `createEvent`    | Create an event with title, start/end, description, location, attendees, optional Google Meet link         |
+| `updateEvent`    | PATCH-style update — only the fields you pass change. Use to reschedule, retitle, change attendees         |
+| `deleteEvent`    | Permanently delete an event. Optional `sendUpdates` emails cancellations to attendees                      |
+| `quickAddEvent`  | Natural-language event creation: `"Lunch with Sarah tomorrow 12pm"` — Google parses the rest               |
+| `respondToEvent` | RSVP to an invitation as yourself: accepted, declined or tentative, with an optional note to the organizer |
 
 ### Apps Script
 

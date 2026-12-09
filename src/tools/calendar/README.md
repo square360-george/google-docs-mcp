@@ -2,13 +2,14 @@
 
 Tools for reading, creating, editing, and deleting events on Google Calendar. Uses the `calendar.events` OAuth scope (events only — does not allow creating or deleting calendars themselves).
 
-| Tool            | Description                                                                                         |
-| --------------- | --------------------------------------------------------------------------------------------------- |
-| `listEvents`    | Lists or searches events on a calendar with `q`, `timeMin`, `timeMax`, `maxResults`                 |
-| `createEvent`   | Creates a structured event with title, start/end, description, location, attendees, optional Meet   |
-| `updateEvent`   | PATCH semantics — updates only the fields you provide. Use to reschedule, retitle, change attendees |
-| `deleteEvent`   | Permanently deletes an event. Optional `sendUpdates` emails cancellations to attendees              |
-| `quickAddEvent` | Natural-language event creation: pass "Lunch with Sarah tomorrow 12pm" and Google parses the rest   |
+| Tool             | Description                                                                                                |
+| ---------------- | ---------------------------------------------------------------------------------------------------------- |
+| `listEvents`     | Lists or searches events on a calendar with `q`, `timeMin`, `timeMax`, `maxResults`                        |
+| `createEvent`    | Creates a structured event with title, start/end, description, location, attendees, optional Meet          |
+| `updateEvent`    | PATCH semantics — updates only the fields you provide. Use to reschedule, retitle, change attendees        |
+| `deleteEvent`    | Permanently deletes an event. Optional `sendUpdates` emails cancellations to attendees                     |
+| `quickAddEvent`  | Natural-language event creation: pass "Lunch with Sarah tomorrow 12pm" and Google parses the rest          |
+| `respondToEvent` | RSVP to an invitation as yourself: accepted, declined or tentative, with an optional note to the organizer |
 
 ## Calendar IDs
 
